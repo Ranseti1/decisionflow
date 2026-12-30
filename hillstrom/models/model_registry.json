@@ -1,0 +1,96 @@
+{
+  "model_version": "hillstrom_frozen_v1",
+  "experiment_id": "hillstrom_email_2008",
+  "artifact": "models/hillstrom_frozen_v1.joblib",
+  "artifact_sha256": "b4b0a00ccbdd0eed15be116f02d16c008ae657a22a56465224c6ea530df026bb",
+  "created_at_utc": "2026-12-27T06:58:41.753054+00:00",
+  "source_manifest": "models/phase6_model_manifest_source.json",
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit_learn": "1.4.2"
+  },
+  "data_version": {
+    "raw_csv": "data/build/data/raw/hillstrom.csv",
+    "raw_csv_md5": "e52712042549a4f069fb38a2de05ebc4",
+    "archive_md5": "a68a81291f53a14f4e29002629803ba3",
+    "n_rows": 64000,
+    "dev_n": 51200,
+    "dev_conversions": 463,
+    "test_n": 12800,
+    "split_seed": 42
+  },
+  "input_columns": [
+    "recency",
+    "history",
+    "mens",
+    "womens",
+    "zip_code",
+    "newbie",
+    "channel"
+  ],
+  "feature_set_version": "A",
+  "feature_columns": [
+    "recency_z",
+    "log_history_z",
+    "mens",
+    "womens",
+    "newbie",
+    "channel_Phone",
+    "channel_Multichannel",
+    "zip_Urban",
+    "zip_Rural"
+  ],
+  "forbidden_columns": [
+    "actual_outcome",
+    "actual_treatment",
+    "conversion",
+    "fold_id",
+    "row_id",
+    "segment",
+    "spend",
+    "t",
+    "visit"
+  ],
+  "submodels": [
+    "M3_LogitInteract_A_conversion",
+    "M4-P_A_spend",
+    "M6-L_A_spend",
+    "M7-A_TwoPart"
+  ],
+  "applicable_business_scenarios": [
+    "historical_experiment_replay",
+    "new_customer_assisted_ranking"
+  ],
+  "non_applicable": [
+    "个体增量不可解释为已观测的个人因果效果",
+    "新客户评分不得继承历史实验的因果收益或预算结论",
+    "不得与 Olist 数据混用或虚构客户关联"
+  ],
+  "validation_summary": {
+    "primary_dr_model": "M4-P_A_spend",
+    "sensitivity_dr_model": "M7-A_TwoPart",
+    "ipw_assignment_probability": 0.3333333333333333,
+    "holdout_20pct_dr_rpu_usd": {
+      "P0": 0.8471423790846595,
+      "P1": 1.3183658857653793,
+      "B0": 0.9413870804208034,
+      "B1": 1.3439284158379463,
+      "B2": 1.1075351221264345,
+      "B3": 1.1582601392714866,
+      "B4-A": 1.1285575682598572,
+      "B4-B": 1.158377273787489,
+      "B4-C": 0.8099256001705194
+    },
+    "conclusion": "模型建议仅用于辅助筛选，历史保留样本尚未显示模型优于传统历史消费排序"
+  },
+  "limitations": [
+    "保留样本 12,800 人、115 次购买，仅用于冻结策略评价，不是另一次独立随机实验。",
+    "收入增量 95% 置信区间跨零时，点估计为正不等同于已证盈利。",
+    "个体增量排序缺乏可靠正向证据：模型建议仅用于辅助筛选，历史保留样本尚未显示模型优于传统历史消费排序。",
+    "历史实验回放与新客户评分严格分离；新客户评分仅为模型估计，不继承历史实验的因果收益。",
+    "mens / womens 为历史商品购买记录，不代表客户性别；spend 为销售额而非利润。",
+    "单封触达成本与商品毛利率为情景假设，不是企业真实经营成本。"
+  ]
+}
